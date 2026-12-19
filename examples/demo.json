@@ -1,0 +1,19 @@
+{
+  "static": [
+    {
+      "filename": "heart.png",
+      "src": "examples/art/sprout-heart.png",
+      "background": "alpha",
+      "border": true
+    }
+  ],
+  "gif": [
+    {
+      "filename": "wave.gif",
+      "src": "examples/art/sprout-sheet.png",
+      "background": "alpha",
+      "border": true,
+      "mode": "wave"
+    }
+  ]
+}

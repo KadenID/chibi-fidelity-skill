@@ -1,0 +1,32 @@
+{
+  "static": [
+    {
+      "filename": "static_01.png",
+      "src": "input/pose_01.png",
+      "background": "alpha",
+      "border": false
+    },
+    {
+      "filename": "static_02.png",
+      "src": "input/pose_02_green.png",
+      "background": "green",
+      "border": true
+    }
+  ],
+  "gif": [
+    {
+      "filename": "gif_01.gif",
+      "src": "input/gesture_2x2.png",
+      "background": "alpha",
+      "border": false,
+      "mode": "wave"
+    },
+    {
+      "filename": "gif_02.gif",
+      "src": "input/reaction_2x2_green.png",
+      "background": "green",
+      "border": true,
+      "mode": "impact"
+    }
+  ]
+}
