@@ -4,7 +4,8 @@
       "filename": "static_01.png",
       "src": "input/pose_01.png",
       "background": "alpha",
-      "border": false
+      "border": false,
+      "flush_bottom": true
     },
     {
       "filename": "static_02.png",

@@ -123,7 +123,7 @@ python scripts/asset_pipeline.py --manifest examples/demo.json --out-dir output
 ```
 
 - Outputs go to `output/static/heart.png` (512px PNG with white border), `output/gif/wave.gif` (512px GIF), `output/gif_slack_128/wave_128.gif` (128px GIF + size check), and `output/preview/`.
-- Copy [examples/demo.json](examples/demo.json) to `manifest.json` (see [examples/manifest.example.json](examples/manifest.example.json) for `"background": "alpha" | "green" | "auto"`, `"border": true | false`, `"bust_crop_ratio"`, and GIF `"mode": "wave" | "impact" | "love" | "panic" | "reveal"`), then run `python scripts/asset_pipeline.py --manifest manifest.json --out-dir output/custom --size 512`.
+- Copy [examples/demo.json](examples/demo.json) to `manifest.json` (see [examples/manifest.example.json](examples/manifest.example.json) for `"background": "alpha" | "green" | "auto"`, `"border": true | false`, `"flush_bottom": true | false`, `"bust_crop_ratio"`, and GIF `"mode": "wave" | "impact" | "love" | "panic" | "reveal"`), then run `python scripts/asset_pipeline.py --manifest manifest.json --out-dir output/custom --size 512`.
 
 ### Check color drift
 

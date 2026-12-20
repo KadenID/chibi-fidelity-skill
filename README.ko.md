@@ -121,7 +121,7 @@ python scripts/asset_pipeline.py --manifest examples/demo.json --out-dir output
 ```
 
 - 출력 위치: `output/static/heart.png`(흰 테두리 512px PNG), `output/gif/wave.gif`(512px 반복 GIF), `output/gif_slack_128/wave_128.gif`(128px GIF 및 용량 검사), `output/preview/`.
-- 내 그림을 변환하려면 [examples/demo.json](examples/demo.json)을 `manifest.json`으로 복사해 경로를 바꾼 뒤 `python scripts/asset_pipeline.py --manifest manifest.json --out-dir output/custom --size 512`를 실행합니다. 배경 모드(`alpha`/`green`/`auto`), 테두리(`border`), 상반신 크롭(`bust_crop_ratio`), GIF 타이밍(`wave`/`impact`/`love`/`panic`/`reveal`) 예시는 [examples/manifest.example.json](examples/manifest.example.json)을 참고하세요.
+- 내 그림을 변환하려면 [examples/demo.json](examples/demo.json)을 `manifest.json`으로 복사해 경로를 바꾼 뒤 `python scripts/asset_pipeline.py --manifest manifest.json --out-dir output/custom --size 512`를 실행합니다. 배경 모드(`alpha`/`green`/`auto`), 테두리(`border`), 바닥 밀착(`flush_bottom`), 상반신 크롭(`bust_crop_ratio`), GIF 타이밍(`wave`/`impact`/`love`/`panic`/`reveal`) 예시는 [examples/manifest.example.json](examples/manifest.example.json)을 참고하세요.
 
 ### 색상 표본 확인
 
