@@ -78,9 +78,11 @@ Any agent that reads local files can also load [SKILL.md](SKILL.md) directly.
 
 > **Language note**: `SKILL.md` and `references/*.md` are authored in Korean. Modern multilingual frontier models (Claude, GPT, Gemini) follow them directly even when you prompt in English.
 
-Attach a character reference you have rights to use and ask an image-capable agent for a specific pose or reaction:
+Attach a character reference you have rights to use—or name an existing character when your agent can look up references—and ask an image-capable agent for a specific pose or reaction:
 
 > Use $chibi-fidelity-skill to make a 2.2-head chibi sticker of this character in 3/4 view adjusting her glasses. Keep her cool porcelain skin tone, half-lidded eyes, flat expression, asymmetric hairpin side, and half-rim glasses foreshortening.
+
+When no image is attached for an existing character, the skill instructs the agent to locate and inspect **official artwork first** (using high-craft fanart only as a secondary angle/expression aid without overriding official details) instead of guessing costume specifics from text memory.
 
 ## Repository layout
 
