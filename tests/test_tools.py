@@ -122,6 +122,37 @@ class ProcessingTests(unittest.TestCase):
         self.assertLessEqual(without_cmp["temp_delta_b_minus_r"], -20)
         self.assertLessEqual(abs(with_cmp["temp_delta_b_minus_r"]), 5)
 
+    def test_flush_bottom_static_alignment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            src = tmp_path / "flat_bust.png"
+            im = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+            for y in range(20, 90):
+                for x in range(20, 80):
+                    im.putpixel((x, y), (80, 140, 220, 255))
+            im.save(src)
+            manifest = tmp_path / "manifest.json"
+            manifest.write_text(json.dumps({
+                "static": [{
+                    "filename": "flush.png",
+                    "src": str(src),
+                    "background": "alpha",
+                    "border": False,
+                    "flush_bottom": True,
+                }]
+            }), encoding="utf-8")
+            out = tmp_path / "out"
+            subprocess.run(
+                [sys.executable, "scripts/asset_pipeline.py", "--manifest", str(manifest),
+                 "--out-dir", str(out), "--size", "128"],
+                cwd=ROOT, check=True, stdout=subprocess.PIPE,
+            )
+            with Image.open(out / "static/flush.png") as png:
+                self.assertEqual(png.size, (128, 128))
+                # Bottom row center pixel must be opaque (flush against frame bottom)
+                self.assertGreater(png.getpixel((64, 127))[3], 240)
+                self.assertEqual(png.getpixel((0, 0))[3], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

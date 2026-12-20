@@ -174,19 +174,31 @@ def process_static(specs: list, out_dir: Path, preview_dir: Path, canvas_size: i
         cropped, _ = tight_crop_rgba(keyed)
         cropped = apply_bust_up_crop(cropped, item.get("bust_crop_ratio"), line_px=5)
 
-        scale = min(max_content / cropped.width, max_content / cropped.height)
+        use_border = item.get("border", True)
+        flush_bottom = bool(item.get("flush_bottom", False))
+        pad_px = (border_px + 12) if use_border else (4 if flush_bottom else 12)
+        usable_w = canvas_size - pad_px * 2
+        usable_h = canvas_size - (pad_px if flush_bottom else pad_px * 2)
+        if not flush_bottom:
+            scale = min(max_content / cropped.width, max_content / cropped.height)
+        else:
+            scale = min(usable_w / cropped.width, usable_h / cropped.height)
         nw, nh = max(1, round(cropped.width * scale)), max(1, round(cropped.height * scale))
         resized = cropped.resize((nw, nh), Image.Resampling.LANCZOS)
 
         char_layer = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
         px = (canvas_size - nw) // 2
-        # Bust-up stickers look best slightly bottom-grounded with breathing room on top
-        py = canvas_size - border_px - 14 - nh
-        if py < border_px + 10:
-            py = (canvas_size - nh) // 2
+        if flush_bottom:
+            bottom_pad = border_px if use_border else 0
+            py = max(0, canvas_size - bottom_pad - nh)
+        else:
+            # Bust-up stickers look best slightly bottom-grounded with breathing room on top
+            py = canvas_size - border_px - 14 - nh
+            if py < border_px + 10:
+                py = (canvas_size - nh) // 2
         char_layer.alpha_composite(resized, (px, py))
 
-        sticker = add_sticker_border(char_layer, border_px=border_px) if item.get("border", True) else char_layer
+        sticker = add_sticker_border(char_layer, border_px=border_px) if use_border else char_layer
         out_path = out_dir / item["filename"]
         sticker.save(out_path, format="PNG", optimize=True)
         print(f"  [STATIC] {out_path.name} ({canvas_size}x{canvas_size}, {out_path.stat().st_size/1024:.1f} KB)")
